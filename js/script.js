@@ -1,160 +1,99 @@
-/* =========================================================
-   DANIAL AQIL PORTFOLIO - PREMIUM LOGIC
-   MAIN JAVASCRIPT
-   ========================================================= */
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-document.addEventListener("DOMContentLoaded", () => {
-    initScrollReveal();
-    initMobileMenu();
-    setCurrentYear();
-    initScrollSpy();
-    initStrictOneByOneSliders();
-    initLightbox();
-});
-
-/* =========================================================
-   LIGHTBOX (IMAGE ZOOM) LOGIC
-   ========================================================= */
-function initLightbox() {
-    const lightbox = document.getElementById('lightbox');
-    const lightboxImg = document.getElementById('lightbox-img');
-    const closeBtn = document.querySelector('.lightbox-close');
-    const images = document.querySelectorAll('.premium-img-frame img');
-
-    if(!lightbox || !lightboxImg) return;
-
-    images.forEach(img => {
-        img.parentElement.addEventListener('click', () => {
-            lightbox.classList.add('active');
-            lightboxImg.src = img.src;
-        });
-    });
-
-    closeBtn.addEventListener('click', () => lightbox.classList.remove('active'));
-    lightbox.addEventListener('click', (e) => {
-        if(e.target === lightbox) lightbox.classList.remove('active');
-    });
-}
-
-/* =========================================================
-   STRICT "ONE-BY-ONE" SLIDER LOGIC
-   ========================================================= */
-function initStrictOneByOneSliders() {
-    const trackContainers = document.querySelectorAll('.category-header');
-    const tracks = document.querySelectorAll('.horizontal-track');
-
-    trackContainers.forEach((header, index) => {
-        const prevBtn = header.querySelector('.prev-btn');
-        const nextBtn = header.querySelector('.next-btn');
-        const track = tracks[index];
-        
-        if(!track || !prevBtn || !nextBtn) return;
-
-        const panels = track.querySelectorAll('.project-panel');
-        let currentIndex = 0;
-
-        const updateSliderPosition = () => {
-            track.style.transform = `translateX(-${currentIndex * 100}%)`;
-        };
-
-        nextBtn.addEventListener('click', () => {
-            if (currentIndex < panels.length - 1) {
-                currentIndex++;
-            } else {
-                currentIndex = 0; // Loop back to start
-            }
-            updateSliderPosition();
-        });
-
-        prevBtn.addEventListener('click', () => {
-            if (currentIndex > 0) {
-                currentIndex--;
-            } else {
-                currentIndex = panels.length - 1; // Loop back to end
-            }
-            updateSliderPosition();
-        });
-    });
-}
-
-/* =========================================================
-   SCROLL SPY (ACTIVE NAV LINKS)
-   ========================================================= */
-function initScrollSpy() {
-    const sections = document.querySelectorAll("section[id]");
-    const navLinks = document.querySelectorAll(".nav-links .nav-item");
-
-    window.addEventListener("scroll", () => {
-        let current = "";
-        sections.forEach(section => {
-            const sectionTop = section.offsetTop;
-            if (pageYOffset >= (sectionTop - 250)) { 
-                current = section.getAttribute("id");
-            }
-        });
-
-        navLinks.forEach(link => {
-            link.classList.remove("active");
-            if (link.getAttribute("href").includes(current)) {
-                link.classList.add("active");
-            }
-        });
-    });
-}
-
-/* =========================================================
-   SCROLL REVEAL ANIMATIONS
-   ========================================================= */
-function initScrollReveal() {
-    const elements = document.querySelectorAll(".reveal");
-    if (!elements.length) return;
-
-    const observer = new IntersectionObserver((entries, observer) => {
-        entries.forEach((entry) => {
-            if (!entry.isIntersecting) return;
-            entry.target.classList.add("visible");
-            observer.unobserve(entry.target); 
-        });
-    }, { threshold: 0.1 });
-
-    elements.forEach((element) => observer.observe(element));
-}
-
-/* =========================================================
-   MOBILE MENU TOGGLE
-   ========================================================= */
-function initMobileMenu() {
+function initNavigation() {
     const button = document.querySelector(".menu-toggle");
-    const navLinksContainer = document.querySelector(".nav-links");
+    const links = document.querySelector(".nav-links");
+    const mobile = window.matchMedia("(max-width: 760px)");
 
-    if (!button || !navLinksContainer) return;
+    function setMenu(open) {
+        button.hidden = !mobile.matches;
+        links.hidden = mobile.matches && !open;
+        button.setAttribute("aria-expanded", String(open));
+    }
 
-    button.addEventListener("click", () => {
-        button.classList.toggle("active");
-        navLinksContainer.classList.toggle("mobile-active");
-        if (button.classList.contains("active")) {
-            document.body.style.overflow = "hidden";
-        } else {
-            document.body.style.overflow = "";
+    button.addEventListener("click", () => setMenu(links.hidden));
+    links.addEventListener("click", (event) => {
+        if (mobile.matches && event.target.closest("a")) setMenu(false);
+    });
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && button.getAttribute("aria-expanded") === "true") {
+            setMenu(false);
+            button.focus();
         }
     });
+    mobile.addEventListener("change", () => setMenu(false));
+    setMenu(false);
+}
 
-    const links = navLinksContainer.querySelectorAll("a");
-    links.forEach((link) => {
-        link.addEventListener("click", () => {
-            button.classList.remove("active");
-            navLinksContainer.classList.remove("mobile-active");
-            document.body.style.overflow = "";
+function initScrollReveal() {
+    if (!("IntersectionObserver" in window) || !("animate" in Element.prototype)) return;
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(({ isIntersecting, target }) => {
+            if (!isIntersecting) return;
+            observer.unobserve(target);
+            if (target.matches(":focus-within")) return;
+
+            const keyframes = reduceMotion.matches
+                ? [{ opacity: 0.2 }, { opacity: 1 }]
+                : [{ opacity: 0, transform: "translateY(24px)" }, { opacity: 1, transform: "none" }];
+            target.animate(keyframes, {
+                duration: reduceMotion.matches ? 250 : 650,
+                easing: "cubic-bezier(0.2, 0.7, 0.3, 1)",
+            });
+        });
+    }, { threshold: 0.08 });
+
+    document.querySelectorAll("[data-reveal]").forEach((element) => observer.observe(element));
+}
+
+function initProjectPreviews() {
+    const dialog = document.querySelector(".image-dialog");
+    if (typeof dialog.showModal !== "function") return;
+
+    const title = dialog.querySelector("#preview-title");
+    const image = dialog.querySelector(".dialog-image");
+
+    document.querySelectorAll("[data-preview-title]").forEach((link) => {
+        link.addEventListener("click", (event) => {
+            if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+            event.preventDefault();
+            title.textContent = link.dataset.previewTitle;
+            image.src = link.href;
+            image.alt = title.textContent;
+            dialog.showModal();
         });
     });
 }
 
-/* =========================================================
-   CURRENT YEAR FOR FOOTER
-   ========================================================= */
-function setCurrentYear() {
-    const year = new Date().getFullYear();
-    document.querySelectorAll("[data-current-year]").forEach((element) => {
-        element.textContent = year;
+function initEmailCopy() {
+    const button = document.querySelector(".copy-button");
+    if (!navigator.clipboard?.writeText) return;
+
+    const email = document.querySelector(".email-link").href.slice("mailto:".length);
+    const status = document.querySelector("#copy-status");
+    let reset;
+
+    button.hidden = false;
+    button.addEventListener("click", async () => {
+        window.clearTimeout(reset);
+        try {
+            await navigator.clipboard.writeText(email);
+            button.textContent = "Copied";
+            status.textContent = "Email address copied.";
+        } catch {
+            button.textContent = "Try again";
+            status.textContent = "Could not copy the email address.";
+        }
+        reset = window.setTimeout(() => {
+            button.textContent = "Copy";
+            status.textContent = "";
+        }, 2400);
     });
 }
+
+initNavigation();
+initScrollReveal();
+initProjectPreviews();
+initEmailCopy();
+document.querySelector("[data-current-year]").textContent = new Date().getFullYear();
