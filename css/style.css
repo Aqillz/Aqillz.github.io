@@ -83,7 +83,12 @@ h1, h2, h3, h4, p, ul { margin: 0; }
     letter-spacing: -.035em;
 }
 
-.brand img { border-radius: .14rem; }
+.brand-avatar {
+    flex: none;
+    width: 2rem;
+    aspect-ratio: 1;
+    background: url("../assets/images/danial-sprite.webp") center 8% / 162% no-repeat;
+}
 
 .nav-links {
     display: flex;
@@ -431,7 +436,7 @@ a.project-visual:hover img { scale: 1.025; }
 
 @media (max-width: 540px) {
     .brand { gap: .4rem; }
-    .brand img { width: 1.55rem; height: 1.55rem; }
+    .brand-avatar { width: 1.55rem; }
     .menu-toggle, .resume-link { padding-inline: .55rem; }
     .nav-links a { font-size: .94rem; }
     .hero-actions { gap: .75rem 1rem; }
