@@ -12,16 +12,6 @@ I’m a Computer Science graduate from Universiti Malaysia Sarawak (UNIMAS), bas
 | [Heart Disease Prediction](https://aqillz.github.io/#projects) | A final-year project comparing classification models and using SHAP to explain predictions. |
 | [Alexa+ Enterprise Hub](https://github.com/Aqillz/alexa-enterprise-hub) | A self-hosted inventory server and simulated Alexa+ dashboard built with FastAPI, SQLite, and MCP. |
 
-## Run locally
-
-The portfolio uses HTML, CSS, and vanilla JavaScript. It has no package dependencies or build step. From the repository root, start a local server with Python 3:
-
-```sh
-python -m http.server 5501
-```
-
-Open [localhost:5501](http://localhost:5501/).
-
 ## Project structure
 
 - `index.html` — portfolio content and navigation
