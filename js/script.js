@@ -1,4 +1,5 @@
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+const motionLibraries = window.PortfolioMotion;
 
 function initNavigation() {
     const button = document.querySelector(".menu-toggle");
@@ -26,7 +27,7 @@ function initNavigation() {
 }
 
 function initScrollReveal() {
-    if (!("IntersectionObserver" in window) || !("animate" in Element.prototype)) return;
+    if (!("IntersectionObserver" in window)) return;
 
     const observer = new IntersectionObserver((entries) => {
         entries.forEach(({ isIntersecting, target }) => {
@@ -34,17 +35,92 @@ function initScrollReveal() {
             observer.unobserve(target);
             if (target.matches(":focus-within")) return;
 
-            const keyframes = reduceMotion.matches
-                ? [{ opacity: 0.2 }, { opacity: 1 }]
-                : [{ opacity: 0, transform: "translateY(24px)" }, { opacity: 1, transform: "none" }];
-            target.animate(keyframes, {
-                duration: reduceMotion.matches ? 250 : 650,
-                easing: "cubic-bezier(0.2, 0.7, 0.3, 1)",
-            });
+            const distance = reduceMotion.matches ? 0 : 24;
+            const duration = reduceMotion.matches ? 0.25 : 0.65;
+
+            if (motionLibraries?.gsap) {
+                motionLibraries.gsap.fromTo(target, { opacity: 0.2, y: distance }, {
+                    opacity: 1,
+                    y: 0,
+                    duration,
+                    ease: "power3.out",
+                    clearProps: "opacity,transform",
+                });
+                return;
+            }
+
+            target.animate?.([
+                { opacity: 0.2, transform: `translateY(${distance}px)` },
+                { opacity: 1, transform: "none" },
+            ], { duration: duration * 1000, easing: "ease-out" });
         });
     }, { threshold: 0.08 });
 
     document.querySelectorAll("[data-reveal]").forEach((element) => observer.observe(element));
+}
+
+function initSmoothScroll() {
+    const Lenis = motionLibraries?.Lenis;
+    if (!Lenis) return;
+
+    const wheelInput = window.matchMedia("(any-pointer: fine)");
+    let scroller;
+
+    function syncScrollPreference() {
+        if (reduceMotion.matches || !wheelInput.matches) {
+            scroller?.destroy();
+            scroller = undefined;
+        } else if (!scroller) {
+            scroller = new Lenis({ autoRaf: true, stopInertiaOnNavigate: true });
+        }
+    }
+
+    reduceMotion.addEventListener("change", syncScrollPreference);
+    wheelInput.addEventListener("change", syncScrollPreference);
+    document.addEventListener("click", (event) => {
+        if (scroller?.isScrolling === "smooth" && event.target.closest('a[href^="#"]')) {
+            scroller.scrollTo(window.scrollY, { immediate: true });
+        }
+    });
+    syncScrollPreference();
+}
+
+function initProjectFilters() {
+    const toolbar = document.querySelector(".project-toolbar");
+    const grid = document.querySelector("#project-list");
+    const cards = [...grid.querySelectorAll("[data-project]")];
+    const buttons = [...toolbar.querySelectorAll("[data-filter]")];
+    const count = toolbar.querySelector(".project-count");
+    let transition;
+
+    toolbar.hidden = false;
+    toolbar.addEventListener("click", (event) => {
+        const button = event.target.closest("[data-filter]");
+        if (!button || button.getAttribute("aria-pressed") === "true") return;
+
+        const { filter } = button.dataset;
+        buttons.forEach((option) => option.setAttribute("aria-pressed", String(option === button)));
+        cards.forEach((card) => {
+            card.hidden = filter !== "all" && card.dataset.project !== filter;
+        });
+
+        const visibleCount = cards.filter((card) => !card.hidden).length;
+        count.textContent = visibleCount === cards.length ? `${visibleCount} demos` : `${visibleCount} of ${cards.length} demos`;
+        transition?.cancel();
+        if (!reduceMotion.matches && motionLibraries?.animate) {
+            transition = motionLibraries.animate(grid, {
+                opacity: [0.65, 1],
+                transform: ["translateY(5px)", "none"],
+            }, { duration: 0.25, ease: "easeOut" });
+        }
+    });
+
+    window.addEventListener("hashchange", () => {
+        const target = document.getElementById(window.location.hash.slice(1));
+        if (!target?.matches("[data-project][hidden]")) return;
+        toolbar.querySelector('[data-filter="all"]').click();
+        target.scrollIntoView();
+    });
 }
 
 function initProjectPreviews() {
@@ -93,7 +169,9 @@ function initEmailCopy() {
 }
 
 initNavigation();
+initSmoothScroll();
 initScrollReveal();
+initProjectFilters();
 initProjectPreviews();
 initEmailCopy();
 document.querySelector("[data-current-year]").textContent = new Date().getFullYear();
