@@ -93,6 +93,7 @@ function initProjectFilters() {
     const count = toolbar.querySelector(".project-count");
     let transition;
 
+    count.textContent = `${cards.length} projects`;
     toolbar.hidden = false;
     toolbar.addEventListener("click", (event) => {
         const button = event.target.closest("[data-filter]");
@@ -105,7 +106,7 @@ function initProjectFilters() {
         });
 
         const visibleCount = cards.filter((card) => !card.hidden).length;
-        count.textContent = visibleCount === cards.length ? `${visibleCount} demos` : `${visibleCount} of ${cards.length} demos`;
+        count.textContent = visibleCount === cards.length ? `${visibleCount} projects` : `${visibleCount} of ${cards.length} projects`;
         transition?.cancel();
         if (!reduceMotion.matches && motionLibraries?.animate) {
             transition = motionLibraries.animate(grid, {

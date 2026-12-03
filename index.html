@@ -3,7 +3,11 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Danial Aqil, a Computer Science graduate in Kuching, Sarawak. Explore his work in software development, IT systems and applied machine learning.">
+    <meta name="description" content="Explore Danial Aqil’s web applications, analytics dashboards, and machine learning research, with live demos, source code, and project documentation.">
+    <meta property="og:title" content="Danial Aqil | Software, Data &amp; Machine Learning">
+    <meta property="og:description" content="Explore web applications, Sarawak analytics dashboards, and applied machine learning projects.">
+    <meta property="og:url" content="https://danial-aqil.vercel.app/">
+    <meta property="og:type" content="website">
     <meta name="theme-color" content="#f6f5ef">
     <title>Danial Aqil | Software, Systems &amp; Data</title>
     <link rel="canonical" href="https://danial-aqil.vercel.app/">
@@ -22,8 +26,8 @@
             </a>
             <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-links" hidden>Menu <span aria-hidden="true"></span></button>
             <div class="nav-links" id="site-links">
+                <a href="#projects">Projects</a>
                 <a href="#skills">Skills</a>
-                <a href="#projects">Work</a>
                 <a href="#experience">Experience</a>
                 <a href="#about">About</a>
                 <a href="#contact">Contact</a>
@@ -39,15 +43,273 @@
                     <p class="meta hero-location">Kuching, Sarawak, Malaysia</p>
                     <h1 id="hero-title">Danial <span>Aqil</span></h1>
                     <p class="hero-role">Software, systems &amp; data</p>
-                    <p class="hero-description">I’m a Computer Science graduate from UNIMAS. I build web applications, work with data, and have hands-on experience supporting IT systems.</p>
+                    <p class="hero-description">I’m a Computer Science graduate from UNIMAS. I build web applications and use data to study practical questions, from campus operations to regional markets.</p>
                     <div class="hero-actions">
-                        <a class="button button-primary" href="#projects">View selected work</a>
-                        <a class="text-link" href="#skills">Technical skills</a>
+                        <a class="button button-primary" href="#projects">Explore projects</a>
+                        <a class="text-link" href="https://github.com/Aqillz">GitHub</a>
                     </div>
                 </div>
                 <div class="hero-art">
                     <img src="assets/images/danial-sprite.webp" alt="Danial Aqil as a smiling pixel-art game character" width="768" height="768" fetchpriority="high">
                 </div>
+            </div>
+        </section>
+
+        <section class="section projects-section" id="projects" aria-labelledby="projects-title">
+            <div class="shell">
+                <div class="section-heading" data-reveal>
+                    <h2 id="projects-title">Projects</h2>
+                    <p class="section-intro">Try the applications and dashboards, or explore the code and methods behind each project.</p>
+                </div>
+                <div class="project-toolbar" hidden>
+                    <div class="project-filters" role="group" aria-label="Filter projects">
+                        <button type="button" data-filter="all" aria-pressed="true" aria-controls="project-list">All projects</button>
+                        <button type="button" data-filter="apps" aria-pressed="false" aria-controls="project-list">Applications</button>
+                        <button type="button" data-filter="analytics" aria-pressed="false" aria-controls="project-list">Analytics</button>
+                        <button type="button" data-filter="ml" aria-pressed="false" aria-controls="project-list">Machine learning</button>
+                    </div>
+                    <span class="meta project-count" role="status">15 projects</span>
+                </div>
+                <div class="project-grid" id="project-list">
+                    <article class="project-card" id="sarawak-district-opportunity-atlas" data-project="analytics" data-reveal>
+                        <a class="project-visual project-atlas" href="assets/images/sarawak-atlas-preview.png" data-preview-title="District Opportunity Atlas — economic tier map" aria-label="Enlarge the Sarawak District Opportunity Atlas preview">
+                            <img src="assets/images/sarawak-atlas-preview.png" alt="Sarawak district map coloured by economic tier" width="682" height="407" loading="lazy">
+                        </a>
+                        <div class="project-body">
+                            <p class="meta project-category">Geospatial analysis</p>
+                            <h3>Sarawak District Opportunity Atlas</h3>
+                            <p>Compare 45 districts across 12 divisions using market demand, utility access and business establishment density. The dashboard lets planners adjust the scoring weights and export a shortlist for further research.</p>
+                            <p class="project-insight"><strong>Scoring method</strong> The balanced index weights demand at 40%, utility readiness at 35% and establishment density at 25%.</p>
+                            <p class="meta project-tools">Python / Geospatial analysis / Streamlit</p>
+                            <div class="project-actions">
+                                <a class="button button-small" href="https://sarawak-district-opportunity-atlas.streamlit.app/" target="_blank" rel="noopener">View dashboard<span class="sr-only"> for Sarawak District Opportunity Atlas (opens in a new tab)</span></a>
+                                <a class="text-link" href="https://github.com/Aqillz/sarawak-district-opportunity-atlas" target="_blank" rel="noopener">Source code<span class="sr-only"> for Sarawak District Opportunity Atlas (opens in a new tab)</span></a>
+                                <a class="text-link" href="https://github.com/Aqillz/sarawak-district-opportunity-atlas/blob/main/reports/analysis.md" target="_blank" rel="noopener">Read methodology<span class="sr-only"> for Sarawak District Opportunity Atlas (opens in a new tab)</span></a>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="project-card" id="sarawak-tourism-recovery" data-project="analytics" data-reveal>
+                        <a class="project-visual project-tourism" href="assets/images/sarawak-tourism-preview.png" data-preview-title="Sarawak Tourism Recovery — arrivals chart" aria-label="Enlarge the Sarawak Tourism Recovery &amp; Seasonality preview">
+                            <img src="assets/images/sarawak-tourism-preview.png" alt="Monthly Sarawak visitor arrivals chart comparing 2019, 2025 and 2026" width="564" height="389" loading="lazy">
+                        </a>
+                        <div class="project-body">
+                            <p class="meta project-category">Tourism analytics</p>
+                            <h3>Sarawak Tourism Recovery &amp; Seasonality</h3>
+                            <p>Built a data pipeline from official monthly arrivals reports and a dashboard for comparing recovery and seasonality by market. The project includes an Excel dashboard and a downloadable report.</p>
+                            <p class="project-insight"><strong>Finding</strong> January–October 2026 arrivals reached 104.8% of the same months in 2019. December was the statewide peak in each year from 2023 to 2025.</p>
+                            <p class="meta project-tools">Python / Pandas / SQLite / Streamlit / Excel</p>
+                            <div class="project-actions">
+                                <a class="button button-small" href="https://sarawak-tourism-recovery.streamlit.app/" target="_blank" rel="noopener">View dashboard<span class="sr-only"> for Sarawak Tourism Recovery &amp; Seasonality (opens in a new tab)</span></a>
+                                <a class="text-link" href="https://github.com/Aqillz/sarawak-tourism-recovery-seasonality" target="_blank" rel="noopener">Source code<span class="sr-only"> for Sarawak Tourism Recovery &amp; Seasonality (opens in a new tab)</span></a>
+                                <a class="text-link" href="https://github.com/Aqillz/sarawak-tourism-recovery-seasonality/blob/main/outputs/sarawak-tourism/Sarawak%20Tourism%20Dashboard.pdf" target="_blank" rel="noopener">View report<span class="sr-only"> for Sarawak Tourism Recovery &amp; Seasonality (opens in a new tab)</span></a>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="project-card project-compact" id="parcel-desk" data-project="apps" data-reveal>
+                        <div class="project-body">
+                            <p class="meta project-category">Full-stack web application</p>
+                            <h3>ParcelDesk</h3>
+                            <p>Rebuilt a university parcel-tracking prototype into a working campus desk application. Staff register deliveries and confirm collection. Students can request pickup, track parcels, and view receipts and rewards.</p>
+                            <p class="project-insight"><strong>Try the workflow</strong> Launch a sample workspace, request pickup as a student, then switch to Staff view to confirm collection.</p>
+                            <p class="meta project-tools">JavaScript / Cloudflare Workers / Cloudflare D1</p>
+                            <div class="project-actions">
+                                <a class="button button-small" href="https://parcel-desk.aqillz.workers.dev/" target="_blank" rel="noopener">Open demo<span class="sr-only"> for ParcelDesk (opens in a new tab)</span></a>
+                                <a class="text-link" href="https://github.com/Aqillz/parcel-desk" target="_blank" rel="noopener">Source code<span class="sr-only"> for ParcelDesk (opens in a new tab)</span></a>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="project-card project-compact" id="formfolio" data-project="apps" data-reveal>
+                        <div class="project-body">
+                            <p class="meta project-category">Browser-based PDF application</p>
+                            <h3>Formfolio</h3>
+                            <p>Detect candidate fields in a searchable PDF, review or add fields, and export a filled copy. PDF processing and draft storage run in the browser.</p>
+                            <p class="project-insight"><strong>Try the workflow</strong> Open the sample intake form, fill the highlighted fields, and export a completed PDF.</p>
+                            <p class="meta project-tools">JavaScript / PDF.js / pdf-lib / IndexedDB</p>
+                            <div class="project-actions">
+                                <a class="button button-small" href="https://aqillz.github.io/formfolio/" target="_blank" rel="noopener">Open demo<span class="sr-only"> for Formfolio (opens in a new tab)</span></a>
+                                <a class="text-link" href="https://github.com/Aqillz/formfolio" target="_blank" rel="noopener">Source code<span class="sr-only"> for Formfolio (opens in a new tab)</span></a>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="project-card project-compact" id="bakul-bajet" data-project="apps" data-reveal>
+                        <div class="project-body">
+                            <p class="meta project-category">Grocery price comparison</p>
+                            <h3>Bakul Bajet</h3>
+                            <p>Compare the cost of a Malay or English shopping list across three Kuching stores. The demo uses prices recorded on 26 November 2026 and shows how each basket total was calculated.</p>
+                            <p class="meta project-tools">JavaScript / Vite / Firebase AI Logic</p>
+                            <div class="project-actions">
+                                <a class="button button-small" href="https://aqillz.github.io/bakul-bajet/" target="_blank" rel="noopener">Open demo<span class="sr-only"> for Bakul Bajet (opens in a new tab)</span></a>
+                                <a class="text-link" href="https://github.com/Aqillz/bakul-bajet" target="_blank" rel="noopener">Source code<span class="sr-only"> for Bakul Bajet (opens in a new tab)</span></a>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="project-card project-compact" id="hanami-alumni" data-project="apps" data-reveal>
+                        <div class="project-body">
+                            <p class="meta project-category">Full-stack development</p>
+                            <h3>HANAMI Alumni Association</h3>
+                            <p>Designed and deployed the association’s responsive website for membership registration, activity updates and an event gallery. I configured hosting and managed content updates.</p>
+                            <p class="meta project-tools">PHP / MySQL / JavaScript / Bootstrap</p>
+                            <div class="project-actions">
+                                <a class="button button-small" href="https://hanamisakura.com/" target="_blank" rel="noopener">Visit website<span class="sr-only"> for HANAMI Alumni Association (opens in a new tab)</span></a>
+                                <a class="text-link" href="assets/images/hanami1.jpg" data-preview-title="HANAMI Alumni Association — homepage">View screenshot</a>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="project-card project-compact" id="heart-disease-prediction" data-project="ml" data-reveal>
+                        <div class="project-body">
+                            <p class="meta project-category">Final-year research</p>
+                            <h3>CardioLens</h3>
+                            <p>Compared five classifiers in a heart disease research study and built a browser lab for fictional cases. Logistic regression achieved 85.25% accuracy and 90.91% positive-class recall on 61 held-out records.</p>
+                            <p class="meta project-tools">Python / scikit-learn / SHAP</p>
+                            <div class="project-actions">
+                                <a class="button button-small" href="https://aqillz.github.io/cardiolens-heart-disease/" target="_blank" rel="noopener">Open demo<span class="sr-only"> for CardioLens (opens in a new tab)</span></a>
+                                <a class="text-link" href="https://github.com/Aqillz/cardiolens-heart-disease" target="_blank" rel="noopener">Source code<span class="sr-only"> for CardioLens (opens in a new tab)</span></a>
+                                <a class="text-link" href="https://github.com/Aqillz/cardiolens-heart-disease/blob/main/docs/METHODOLOGY.md" target="_blank" rel="noopener">Read methodology<span class="sr-only"> for CardioLens (opens in a new tab)</span></a>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="project-card project-compact" id="fraud-risk-lab" data-project="ml" data-reveal>
+                        <div class="project-body">
+                            <p class="meta project-category">Classification and explainability</p>
+                            <h3>Fraud Risk Lab</h3>
+                            <p>Score fictional card transactions and see which inputs contribute most. A synthetic browser model powers the simulator. The separate LightGBM competition experiment reached 0.94856 ROC-AUC on Kaggle’s public leaderboard.</p>
+                            <p class="meta project-tools">Python / LightGBM / Logistic regression</p>
+                            <div class="project-actions">
+                                <a class="button button-small" href="https://aqillz.github.io/fraud-risk-lab/" target="_blank" rel="noopener">Open demo<span class="sr-only"> for Fraud Risk Lab (opens in a new tab)</span></a>
+                                <a class="text-link" href="https://github.com/Aqillz/fraud-risk-lab" target="_blank" rel="noopener">Source code<span class="sr-only"> for Fraud Risk Lab (opens in a new tab)</span></a>
+                                <a class="text-link" href="https://github.com/Aqillz/fraud-risk-lab/blob/main/MODEL.md" target="_blank" rel="noopener">Model notes<span class="sr-only"> for Fraud Risk Lab (opens in a new tab)</span></a>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="project-card project-compact" id="facial-keypoints-detection" data-project="ml" data-reveal>
+                        <div class="project-body">
+                            <p class="meta project-category">Computer vision</p>
+                            <h3>Facial Keypoints Detection</h3>
+                            <p>Trained a PyTorch model to predict 15 facial landmarks. The browser demo overlays the landmarks on a portrait and exports the coordinates as CSV.</p>
+                            <p class="meta project-tools">Python / PyTorch / Landmark regression</p>
+                            <div class="project-actions">
+                                <a class="button button-small" href="https://aqillz.github.io/facial-keypoints-detection/" target="_blank" rel="noopener">Open demo<span class="sr-only"> for Facial Keypoints Detection (opens in a new tab)</span></a>
+                                <a class="text-link" href="https://github.com/Aqillz/facial-keypoints-detection" target="_blank" rel="noopener">Source code<span class="sr-only"> for Facial Keypoints Detection (opens in a new tab)</span></a>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="project-card project-compact" id="agrivision" data-project="ml" data-reveal>
+                        <div class="project-body">
+                            <p class="meta project-category">Computer vision</p>
+                            <h3>AgriVision</h3>
+                            <p>Classify crop leaf photos across 38 plant-health classes using a browser-based MobileNetV2 model. The site also documents a separate Vision Transformer experiment.</p>
+                            <p class="meta project-tools">MobileNetV2 / ONNX / Vision Transformer</p>
+                            <div class="project-actions">
+                                <a class="button button-small" href="https://aqillz.github.io/agrivision-crop-demo/" target="_blank" rel="noopener">Open demo<span class="sr-only"> for AgriVision (opens in a new tab)</span></a>
+                                <a class="text-link" href="https://github.com/Aqillz/agrivision-crop-demo" target="_blank" rel="noopener">Source code<span class="sr-only"> for AgriVision (opens in a new tab)</span></a>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="project-card project-compact" id="ames-housing-lab" data-project="ml" data-reveal>
+                        <div class="project-body">
+                            <p class="meta project-category">Regression</p>
+                            <h3>Ames Housing Lab</h3>
+                            <p>Estimate a historical home sale price in Ames, Iowa, from six property inputs. The dashboard reports the browser ridge model’s 2010 holdout results and a separate Kaggle regression experiment.</p>
+                            <p class="meta project-tools">Python / Ridge regression / Model evaluation</p>
+                            <div class="project-actions">
+                                <a class="button button-small" href="https://aqillz.github.io/ames-housing-lab/" target="_blank" rel="noopener">Open demo<span class="sr-only"> for Ames Housing Lab (opens in a new tab)</span></a>
+                                <a class="text-link" href="https://github.com/Aqillz/ames-housing-lab" target="_blank" rel="noopener">Source code<span class="sr-only"> for Ames Housing Lab (opens in a new tab)</span></a>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="project-card project-compact" id="pitchside-intelligence" data-project="analytics" data-reveal>
+                        <div class="project-body">
+                            <p class="meta project-category">Football analytics</p>
+                            <h3>PitchSide Intelligence</h3>
+                            <p>Replay simulated football matches and follow shots, expected goals and expected threat as play unfolds. The tactical pitch, match feed and report update with the replay.</p>
+                            <p class="meta project-tools">JavaScript / Event data / xG and xT</p>
+                            <div class="project-actions">
+                                <a class="button button-small" href="https://aqillz.github.io/pitchside-intelligence/" target="_blank" rel="noopener">Open demo<span class="sr-only"> for PitchSide Intelligence (opens in a new tab)</span></a>
+                                <a class="text-link" href="https://github.com/Aqillz/pitchside-intelligence" target="_blank" rel="noopener">Source code<span class="sr-only"> for PitchSide Intelligence (opens in a new tab)</span></a>
+                                <a class="text-link" href="https://github.com/Aqillz/pitchside-intelligence/blob/main/METHODOLOGY.md" target="_blank" rel="noopener">Read methodology<span class="sr-only"> for PitchSide Intelligence (opens in a new tab)</span></a>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="project-card project-compact" id="mlbb-matchlab" data-project="analytics" data-reveal>
+                        <div class="project-body">
+                            <p class="meta project-category">Esports analytics</p>
+                            <h3>MLBB Matchlab</h3>
+                            <p>Explore Mobile Legends: Bang Bang matches from MPL Philippines Season 18. The dashboard organises series, drafts, objectives and player statistics into filterable views.</p>
+                            <p class="meta project-tools">JavaScript / Match data / Data visualisation</p>
+                            <div class="project-actions">
+                                <a class="button button-small" href="https://aqillz.github.io/mlbb/" target="_blank" rel="noopener">Open demo<span class="sr-only"> for MLBB Matchlab (opens in a new tab)</span></a>
+                                <a class="text-link" href="https://github.com/Aqillz/mlbb" target="_blank" rel="noopener">Source code<span class="sr-only"> for MLBB Matchlab (opens in a new tab)</span></a>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="project-card project-compact" id="meeting-intelligence" data-project="apps" data-reveal>
+                        <div class="project-body">
+                            <p class="meta project-category">Productivity tool</p>
+                            <h3>Meeting Intelligence</h3>
+                            <p>Turn a transcript into draft minutes, decisions, action items and open questions. The browser uses English text rules to extract the draft and lets you save it as a text file.</p>
+                            <p class="meta project-tools">JavaScript / Rule-based text extraction</p>
+                            <div class="project-actions">
+                                <a class="button button-small" href="https://aqillz.github.io/meeting-intelligence-demo/" target="_blank" rel="noopener">Open demo<span class="sr-only"> for Meeting Intelligence (opens in a new tab)</span></a>
+                                <a class="text-link" href="https://github.com/Aqillz/meeting-intelligence-demo" target="_blank" rel="noopener">Source code<span class="sr-only"> for Meeting Intelligence (opens in a new tab)</span></a>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="project-card project-compact" id="alexa-enterprise-hub" data-project="apps" data-reveal>
+                        <div class="project-body">
+                            <p class="meta project-category">Hackathon project</p>
+                            <h3>Alexa+ Enterprise Hub</h3>
+                            <p>Built a local inventory dashboard and MCP server for the Amazon Developer Hackathon. The public demo simulates stockout forecasts, reorder budgets and purchase orders with sample inventory.</p>
+                            <p class="meta project-tools">Python / FastAPI / SQLite / Model Context Protocol</p>
+                            <div class="project-actions">
+                                <a class="button button-small" href="https://aqillz.github.io/alexa-enterprise-hub/" target="_blank" rel="noopener">Open demo<span class="sr-only"> for Alexa+ Enterprise Hub (opens in a new tab)</span></a>
+                                <a class="text-link" href="https://github.com/Aqillz/alexa-enterprise-hub" target="_blank" rel="noopener">Source code<span class="sr-only"> for Alexa+ Enterprise Hub (opens in a new tab)</span></a>
+                                <a class="text-link" href="https://github.com/Aqillz/alexa-enterprise-hub/blob/main/ARCHITECTURE.md" target="_blank" rel="noopener">Read architecture<span class="sr-only"> for Alexa+ Enterprise Hub (opens in a new tab)</span></a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+                <details class="project-archive" data-reveal>
+                    <summary>Earlier projects <span aria-hidden="true"></span></summary>
+                    <div class="archive-grid">
+                        <article>
+                            <p class="project-category">Backend prototype</p>
+                            <h3>Async Meeting Intelligence Engine</h3>
+                            <p>Built an asynchronous meeting analysis application with FastAPI, Celery, Redis, and large language model integration.</p>
+                        </article>
+                        <article>
+                            <p class="project-category">Speech recognition</p>
+                            <h3>Sarawak Malay ASR</h3>
+                            <p>Explored automatic speech recognition for Sarawak Malay using Whisper, Wav2Vec2, and transformer-based models.</p>
+                            <a class="text-link" href="assets/images/asr1.jpg" data-preview-title="Sarawak Malay ASR — word error rates">View evaluation chart</a>
+                        </article>
+                        <article>
+                            <p class="project-category">Enterprise applications</p>
+                            <h3>Digital Attendance Management System</h3>
+                            <p>Contributed to manual and QR-code check-in, visitor tracking, seating management, and customised invitations during my Mutiara internship.</p>
+                        </article>
+                        <article>
+                            <p class="project-category">Enterprise applications</p>
+                            <h3>Alliance Business Utilities</h3>
+                            <p>Tested employee leave and claims workflows, logged defects, and prepared interface wireframes and system documentation.</p>
+                        </article>
+                        <article>
+                            <p class="project-category">Computer vision</p>
+                            <h3>Skin Lesion Classification</h3>
+                            <p>Explored convolutional neural networks for classifying dermatology images as part of a computer vision project.</p>
+                        </article>
+                        <article>
+                            <p class="project-category">Data analytics</p>
+                            <h3>VALORANT Round Prediction</h3>
+                            <p>Explored how player statistics, team composition, and in-game economy relate to round outcomes.</p>
+                        </article>
+                        <article>
+                            <p class="project-category">Interface design</p>
+                            <h3>YAKIN Website Mockups</h3>
+                            <p>Prepared interface proposals for the website’s activity gallery and career listings.</p>
+                            <a class="text-link" href="assets/images/yakinmockup2.jpg" data-preview-title="YAKIN website — career listings mockup">View mockup</a>
+                        </article>
+                    </div>
+                </details>
             </div>
         </section>
 
@@ -86,141 +348,6 @@
                         </ul>
                     </article>
                 </div>
-            </div>
-        </section>
-
-        <section class="section projects-section" id="projects" aria-labelledby="projects-title">
-            <div class="shell">
-                <div class="section-heading" data-reveal>
-                    <h2 id="projects-title">Selected work</h2>
-                </div>
-                <div class="project-toolbar" hidden>
-                    <div class="project-filters" role="group" aria-label="Filter live projects">
-                        <button type="button" data-filter="all" aria-pressed="true" aria-controls="project-list">All demos</button>
-                        <button type="button" data-filter="data" aria-pressed="false" aria-controls="project-list">Data &amp; ML</button>
-                        <button type="button" data-filter="apps" aria-pressed="false" aria-controls="project-list">Applications</button>
-                    </div>
-                    <span class="meta project-count" role="status">6 demos</span>
-                </div>
-                <div class="project-grid" id="project-list">
-                    <article class="project-card" id="heart-disease-prediction" data-project="data" data-reveal>
-                        <a class="project-visual project-results" href="assets/images/heart1.jpg" data-preview-title="CardioLens — model comparison" aria-label="View the CardioLens model comparison chart">
-                            <img src="assets/images/heart1.jpg" alt="Heat map comparing five heart disease classification models" width="982" height="513" loading="lazy">
-                        </a>
-                        <div class="project-body">
-                            <p class="meta project-category">Final-year research</p>
-                            <h3>CardioLens</h3>
-                            <p>Compare five heart disease classifiers, examine SHAP explanations, and test a fictional case. Logistic regression reached 85.25% accuracy on held-out records.</p>
-                            <p class="meta project-tools">Python / Scikit-learn / SHAP</p>
-                            <a class="button button-small" href="https://aqillz.github.io/cardiolens-heart-disease/" target="_blank" rel="noopener">Open demo<span class="sr-only"> for CardioLens (opens in a new tab)</span></a>
-                        </div>
-                    </article>
-                    <article class="project-card" data-project="data" data-reveal>
-                        <a class="project-visual project-leaf" href="assets/images/crop1.jpg" data-preview-title="AgriVision — earlier crop classification interface" aria-label="View the earlier AgriVision classification interface">
-                            <img src="assets/images/crop1.jpg" alt="Earlier crop classification interface showing a leaf sample and its prediction" width="1888" height="902" loading="lazy">
-                        </a>
-                        <div class="project-body">
-                            <p class="meta project-category">Computer vision</p>
-                            <h3>AgriVision</h3>
-                            <p>Try a sample or upload a leaf photo to see a browser classifier rank 38 plant-health classes. The research section documents my Vision Transformer experiment.</p>
-                            <p class="meta project-tools">MobileNetV2 / ONNX / Vision Transformer</p>
-                            <a class="button button-small" href="https://aqillz.github.io/agrivision-crop-demo/" target="_blank" rel="noopener">Open demo<span class="sr-only"> for AgriVision (opens in a new tab)</span></a>
-                        </div>
-                    </article>
-                    <article class="project-card project-compact" data-project="data" data-reveal>
-                        <div class="project-body">
-                            <p class="meta project-category">Regression</p>
-                            <h3>Ames Housing Lab</h3>
-                            <p>Adjust six home characteristics to estimate a historical sale price in Ames, Iowa, and compare the model’s results on the 2010 holdout.</p>
-                            <p class="meta project-tools">Feature engineering / Model evaluation</p>
-                            <a class="button button-small" href="https://aqillz.github.io/ames-housing-lab/" target="_blank" rel="noopener">Open demo<span class="sr-only"> for Ames Housing Lab (opens in a new tab)</span></a>
-                        </div>
-                    </article>
-                    <article class="project-card project-compact" data-project="data" data-reveal>
-                        <div class="project-body">
-                            <p class="meta project-category">Sports analytics</p>
-                            <h3>PitchSide Intelligence</h3>
-                            <p>Replay simulated football fixtures and explore where chances and threat build through an event feed, tactical pitch, and match report.</p>
-                            <p class="meta project-tools">Event data / Expected goals (xG) / Expected threat (xT)</p>
-                            <a class="button button-small" href="https://aqillz.github.io/pitchside-intelligence/" target="_blank" rel="noopener">Open demo<span class="sr-only"> for PitchSide Intelligence (opens in a new tab)</span></a>
-                        </div>
-                    </article>
-                    <article class="project-card project-compact" data-project="apps" data-reveal>
-                        <div class="project-body">
-                            <p class="meta project-category">Productivity tool</p>
-                            <h3>Meeting Intelligence</h3>
-                            <p>Turn a transcript into draft minutes, decisions, action items, and open questions. Load a sample or use your own text, processed in the browser.</p>
-                            <p class="meta project-tools">Rule-based extraction / TXT export</p>
-                            <a class="button button-small" href="https://aqillz.github.io/meeting-intelligence-demo/" target="_blank" rel="noopener">Open demo<span class="sr-only"> for Meeting Intelligence (opens in a new tab)</span></a>
-                        </div>
-                    </article>
-                    <article class="project-card project-compact" data-project="apps" data-reveal>
-                        <div class="project-body">
-                            <p class="meta project-category">Hackathon project</p>
-                            <h3>Alexa+ Enterprise Hub</h3>
-                            <p>Explore sample inventory, forecast stockouts, and simulate purchase orders in a browser dashboard based on my inventory server project.</p>
-                            <p class="meta project-tools">Server project: FastAPI / SQLite / MCP</p>
-                            <div class="project-actions">
-                                <a class="button button-small" href="https://aqillz.github.io/alexa-enterprise-hub/" target="_blank" rel="noopener">Open demo<span class="sr-only"> for Alexa+ Enterprise Hub (opens in a new tab)</span></a>
-                                <a class="text-link" href="https://github.com/Aqillz/alexa-enterprise-hub" target="_blank" rel="noopener">View source</a>
-                            </div>
-                        </div>
-                    </article>
-                </div>
-                <details class="project-archive" data-reveal>
-                    <summary>More projects <span aria-hidden="true"></span></summary>
-                    <div class="archive-grid">
-                        <article>
-                            <p class="project-category">Full-stack development</p>
-                            <h3>HANAMI Alumni Association</h3>
-                            <p>Designed and launched a responsive alumni website with PHP, MySQL, and Bootstrap. I set up hosting and handled content updates.</p>
-                            <a class="text-link" href="https://hanamisakura.com/" target="_blank" rel="noopener">Visit website</a>
-                            <a class="text-link" href="assets/images/hanami1.jpg" data-preview-title="HANAMI Alumni Association — homepage">View screenshot</a>
-                        </article>
-                        <article>
-                            <p class="project-category">Backend prototype</p>
-                            <h3>Async Meeting Intelligence Engine</h3>
-                            <p>Built an asynchronous meeting analysis application with FastAPI, Celery, Redis, and large language model integration.</p>
-                        </article>
-                        <article>
-                            <p class="project-category">Speech recognition</p>
-                            <h3>Sarawak Malay ASR</h3>
-                            <p>Explored automatic speech recognition for Sarawak Malay using Whisper, Wav2Vec2, and transformer-based models.</p>
-                            <a class="text-link" href="assets/images/asr1.jpg" data-preview-title="Sarawak Malay ASR — word error rates">View evaluation chart</a>
-                        </article>
-                        <article>
-                            <p class="project-category">Enterprise applications</p>
-                            <h3>Digital Attendance Management System</h3>
-                            <p>Contributed to manual and QR-code check-in, visitor tracking, seating management, and customised invitations during my Mutiara internship.</p>
-                        </article>
-                        <article>
-                            <p class="project-category">Enterprise applications</p>
-                            <h3>Alliance Business Utilities</h3>
-                            <p>Tested employee leave and claims workflows, logged defects, and prepared interface wireframes and system documentation.</p>
-                        </article>
-                        <article>
-                            <p class="project-category">Computer vision</p>
-                            <h3>Skin Lesion Classification</h3>
-                            <p>Explored convolutional neural networks for classifying dermatology images as part of a computer vision project.</p>
-                        </article>
-                        <article>
-                            <p class="project-category">Data analytics</p>
-                            <h3>VALORANT Round Prediction</h3>
-                            <p>Explored how player statistics, team composition, and in-game economy relate to round outcomes.</p>
-                        </article>
-                        <article>
-                            <p class="project-category">Interface design</p>
-                            <h3>YAKIN Website Mockups</h3>
-                            <p>Prepared interface proposals for the website’s activity gallery and career listings.</p>
-                            <a class="text-link" href="assets/images/yakinmockup2.jpg" data-preview-title="YAKIN website — career listings mockup">View mockup</a>
-                        </article>
-                        <article>
-                            <p class="project-category">Web application</p>
-                            <h3>Allamanda Parcel</h3>
-                            <p>Built a parcel management and tracking project to digitise logbooks for residential college staff.</p>
-                        </article>
-                    </div>
-                </details>
             </div>
         </section>
 
